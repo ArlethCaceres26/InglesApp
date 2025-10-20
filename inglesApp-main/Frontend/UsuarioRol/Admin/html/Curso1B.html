@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/estilocurso1B.css">
+    <title>Detalle del Curso</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <div class="regresar">
+      <button id="backButton" onclick="window.history.back()">← Regresar</button>
+    </div>
+
+    <section id="cursos">
+      <h1>Curso 1B</h1>
+      <div>
+        <button id="btnUsuarios">Listar Usuarios</button>
+        <button id="btnTemas">Temas del curso</button>
+      </div>
+      <div id="lista-usuarios"></div>
+      <div id="lista-temas"></div>
+    </section>
+
+    <script>
+      console.log("El script se está ejecutando...");
+
+window.onload = function () {
+  document.getElementById("btnUsuarios").addEventListener("click", function () {
+    console.log("Listar Usuarios");
+    cargarUsuarios("todos");
+  });
+
+  document.getElementById("btnTemas").addEventListener("click", function () {
+    console.log("Listar Temas");
+    cargarTemas();
+  });
+};
+
+      function cargarUsuarios(tipo) {
+        // Ocultar la lista de temas
+        document.getElementById("lista-temas").innerHTML = "";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const cursoId = urlParams.get("cursoId");
+        console.log("Curso ID: ", cursoId); // Debería mostrar el ID del curso
+
+        if (cursoId) {
+          axios
+            .get(
+              `http://localhost:8800/api/curso/${cursoId}/usuarios?tipo=${tipo}`
+            )
+            .then(function (response) {
+              console.log(response.data); // Ver los datos devueltos por la API
+              mostrarUsuarios(response.data); // Asumiendo que la API devuelve un array de usuarios
+            })
+            .catch(function (error) {
+              console.error("Error al cargar los usuarios:", error);
+            });
+        } else {
+          console.error("El ID del curso no está presente en la URL.");
+        }
+      }
+
+      function mostrarUsuarios(usuarios) {
+        const listaUsuarios = document.getElementById("lista-usuarios");
+        if (listaUsuarios) {
+          listaUsuarios.innerHTML = ""; // Limpiar la lista anterior
+          usuarios.forEach((usuario) => {
+            // Crear el elemento que contendrá la información del usuario
+            const usuarioElement = document.createElement("div");
+            usuarioElement.classList.add("usuario-info"); // Agregar una clase para posibles estilos
+            usuarioElement.innerHTML = `
+        <p>Nombre: ${usuario.nombres} ${usuario.apellidos}</p>
+        <p>Cédula: ${usuario.cedula}</p>
+        <p>Correo: ${usuario.correo}</p>
+        <p>Rol: ${usuario.tipo_rol}</p> <!-- Asumiendo que la propiedad se llama 'tipo_rol' en tus datos -->
+        <hr style="margin-top: 20px; height: 5px; background: cornflowerblue;">
+      `;
+            listaUsuarios.appendChild(usuarioElement);
+          });
+        } else {
+          console.error(
+            "El elemento para listar los usuarios no fue encontrado."
+          );
+        }
+      }
+
+      function cargarTemas() {
+        // Ocultar la lista de usuarios
+
+        document.getElementById("lista-usuarios").innerHTML = "";
+        var options = {
+          method: "GET",
+          url: "http://localhost:8800/api/modulo/65affce5c532fb2ab8a99f55/temas",
+        };
+
+        axios
+          .request(options)
+          .then(function (response) {
+            console.log(response.data);
+            mostrarTemas(response.data);
+          })
+          .catch(function (error) {
+            console.error(error);
+          });
+      }
+
+      function mostrarTemas(temas) {
+        const listaTemas = document.getElementById("lista-temas");
+        if (listaTemas) {
+          listaTemas.innerHTML = "";
+          temas.forEach((tema) => {
+            const temaElement = document.createElement("div");
+            temaElement.classList.add("tema-info");
+            temaElement.innerHTML = `
+              <p>Nombre del tema: ${tema.nombre}</p>
+              <hr style="margin-top: 20px; height: 5px; background: cornflowerblue;">
+            `;
+            listaTemas.appendChild(temaElement);
+          });
+        } else {
+          console.error("El elemento para listar los temas no fue encontrado.");
+        }
+      }
+    </script>
+  </body>
+</html>

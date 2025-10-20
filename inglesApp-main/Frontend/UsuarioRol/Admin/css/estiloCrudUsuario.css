@@ -1,0 +1,166 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    margin: 0;
+    background: linear-gradient(-45deg, #6495ed 0%, #DFE7F8 100%);
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+
+  table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    border: 3px solid rgb(68, 114, 199);
+  }
+  th,
+  td {
+    border: 0.5px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  th {
+    background-color: cornflowerblue;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  tr:nth-child(even) {
+    background-color: #DFE7F8;
+  }
+  .button-container {
+    text-align: center;
+  }
+
+
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+    color: #003366;
+    font-size: 1.5rem;
+    margin-top: 20px;
+  }
+  .title i{
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: #003366;
+    font-size: 2.5rem;
+  }
+
+  /*Botones*/
+
+.button-container button{
+    margin-top: 30px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 13px 35px;
+    background-color: white;
+    font-weight: 600;
+    border-radius: 5px;
+    border: cornflowerblue;
+}
+
+.button-container button{
+    color: white;
+    background: cornflowerblue;
+    transition: 0.3s ease;
+}
+
+.button-container button:hover{
+    color: cornflowerblue;
+    background-color: white;
+    border: 2px solid cornflowerblue;
+}
+
+/*Boton modificar y eliminar*/
+
+button {
+    padding: 8px 12px;
+    margin: 4px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .btns{
+    display: flex;
+  justify-content: center;
+  }
+
+button.modificar {
+    background-color: cornflowerblue;
+    color: white; 
+  }
+button.modificar:hover{
+    color: cornflowerblue;
+    background-color: white;
+    border: 2px solid cornflowerblue;
+}
+  
+  button.eliminar {
+    background-color: #f46060; 
+    color: white; 
+  }
+  button.eliminar:hover{
+    color: #f46060;
+    background-color: white;
+    border: 2px solid #f46060;
+}
+
+@media (max-width: 768px) {
+  .title {
+      flex-direction: column;
+      text-align: center;
+  }
+  .title i {
+      margin-top: 10px;
+  }
+  .button-container {
+      display: flex;
+      flex-direction: column;
+  }
+  .button-container button {
+      margin-top: 10px;
+  }
+  table {
+      width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+      font-size: 1.2rem;
+  }
+  .title i {
+      font-size: 2rem;
+  }
+  .button-container button {
+      padding: 10px 25px;
+      font-size: 0.9rem;
+  }
+  table {
+      font-size: 0.9rem;
+  }
+  button {
+      padding: 6px 10px;
+  }
+}

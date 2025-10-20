@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalle del Módulo A1</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="../css/estiloA2.css" />
+  </head>
+  <body>
+    <section id="cursos">
+      <div class="crear" style="text-align: right; padding: 10px">
+        <button id="btnCrearCurso" class="btn-crear-curso">Crear Curso</button>
+      </div>
+
+      <h1>Cursos del Módulo A2</h1>
+      <div id="cursos-container">
+        <!-- Los cursos se cargarán aquí dinámicamente -->
+      </div>
+    </section>
+
+    <!-- Script para cargar los cursos del módulo A2 -->
+    <script>
+      window.onload = function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const moduloId = urlParams.get("moduloId");
+
+        if (moduloId) {
+          axios
+            .get(`http://localhost:8800/api/modulo/${moduloId}/cursos`)
+            .then(function (response) {
+              const cursosContainer =
+                document.getElementById("cursos-container");
+
+              // Verifica si la respuesta contiene un arreglo de cursos
+              if (Array.isArray(response.data)) {
+                const cursos = response.data;
+
+                cursos.forEach((curso) => {
+                  const cursoElement = document.createElement("div");
+                  cursoElement.className = "col-lg-4 col-md-6 mb-4";
+                  const href = `Curso${curso.nivel}${curso.paralelo}.html?cursoId=${curso._id}&moduloId=${moduloId}`;
+
+                  cursoElement.innerHTML = `
+              <div class="card curso h-100">
+                <div class="card-body">
+                  <h5 class="card-title">${curso.nombre}</h5>
+                  <p class="card-subtitle mb-2 text-muted">Nivel: ${curso.nivel}</p>
+                  <p class="card-text">Paralelo: ${curso.paralelo}</p>
+                  <p class="card-text">Fecha de inicio: ${curso.fecha_inicio}</p>
+                  <p class="card-text">Fecha de fin: ${curso.fecha_fin}</p>
+                </div>
+                <div class="card-footer">
+                  <a href="${href}" class="btn btn-primary">Ver Curso</a>
+                </div>
+              </div>
+            `;
+                  cursosContainer.appendChild(cursoElement);
+                });
+              } else {
+                cursosContainer.innerHTML = `<p>${response.data.mensaje}</p>`;
+              }
+            })
+            .catch(function (error) {
+              console.error("Error al cargar los cursos:", error);
+            });
+        } else {
+          console.error("No se proporcionó el ID del módulo.");
+        }
+
+        const btnCrearCurso = document.getElementById("btnCrearCurso");
+        if (btnCrearCurso) {
+          btnCrearCurso.addEventListener("click", function () {
+            window.location.href = `crearCurso.html?moduloId=${moduloId}`; // Asegúrate de que crearCurso.html es la URL correcta
+          });
+        }
+      };
+    </script>
+  </body>
+</html>

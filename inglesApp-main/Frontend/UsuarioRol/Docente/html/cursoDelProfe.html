@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalles del Curso</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+        color: #333;
+      }
+      header {
+        background-color: #333;
+        color: #fff;
+        padding: 1rem 0;
+        text-align: center;
+      }
+      main {
+        padding: 1rem;
+      }
+      h1 {
+        margin: 0;
+      }
+      h2 {
+        color: #444;
+      }
+      section {
+        background-color: #fff;
+        margin-bottom: 1rem;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+      footer {
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        padding: 1rem 0;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+      }
+      .btn2 {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #5cb85c;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .btn2:hover {
+        background-color: #4cae4c;
+      }
+      /* Estilo para la tabla de estudiantes */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 16px;
+      }
+
+      thead {
+        background-color: #333;
+        color: #fff;
+      }
+
+      thead th {
+        padding: 10px;
+        text-align: left;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+      }
+
+      tbody tr:hover {
+        background-color: #ddd;
+      }
+
+      tbody td {
+        padding: 10px;
+      }
+
+      /* Alinea el contenido de la celda de 'Número' al centro */
+      tbody td:first-child {
+        text-align: center;
+      }
+
+      /* Estilo para el encabezado de la tabla */
+      #estudiantes-curso h2 {
+        margin-top: 20px;
+        font-size: 24px;
+        color: #333;
+      }
+
+      /* Elimina los bordes de la tabla si no tiene datos */
+      #estudiantes-container table:empty {
+        border: none;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Bienvenido a su curso, profesor!</h1>
+    </header>
+    <main>
+      <section id="info-curso">
+        <!-- Info del curso -->
+      </section>
+
+      <section id="modulos-temas">
+        <h2>Temas del Módulo</h2>
+        <div id="temas-container">
+          <!-- Los temas del módulo se cargarán aquí -->
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align: center">Temas</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-temas" style="text-align: justify">
+              <!-- La lista de temas se cargará aquí -->
+            </tbody>
+          </table>
+        </div>
+        <style>
+          #modulos-temas th {
+            text-align: center;
+          }
+
+          #modulos-temas tbody td {
+            text-align: justify;
+          }
+        </style>
+      </section>
+
+      <section id="estudiantes-curso">
+        <h2>Estudiantes del Curso</h2>
+        <div id="estudiantes-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Cédula</th>
+                <th>Nombre Completo</th>
+                <th>Correo</th>
+                <th>Tipo de Rol</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-estudiantes">
+              <!-- La lista de estudiantes se cargará aquí -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="herramientas-docente">
+        <h2>Herramientas para el Docente</h2>
+        <ul>
+          <li><a href="#">Registrar Notas</a></li>
+          <li><a href="#">Subir Material de Clase</a></li>
+          <li><a href="#">Crear Anuncios</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2023 Todos los derechos reservados | Hecho por LearnLingo</p>
+    </footer>
+
+    <script>
+      // Suponiendo que este script está al final del body en tu HTML.
+
+// Definimos la base de la URL de la API para no repetirla
+const API_BASE_URL = 'http://localhost:8800/api';
+
+window.onload = async () => {
+  // Extraemos los parámetros de la URL.
+  const urlParams = new URLSearchParams(window.location.search);
+  const cursoId = urlParams.get('cursoId');
+  const moduloId = urlParams.get('moduloId');
+
+  // Solo hacemos las llamadas si tenemos los parámetros necesarios.
+  if (cursoId) {
+    try {
+      const cursoData = await axios.get(`${API_BASE_URL}/curso/${cursoId}`);
+      mostrarInfoCurso(cursoData.data);
+    } catch (error) {
+      console.error('Error al obtener la información del curso', error);
+    }
+    
+    try {
+      const estudiantesData = await axios.get(`${API_BASE_URL}/curso/${cursoId}/estudiantes`);
+      mostrarEstudiantes(estudiantesData.data);
+    } catch (error) {
+      console.error('Error al obtener los estudiantes', error);
+    }
+  }
+
+  if (moduloId) {
+    try {
+      const temasData = await axios.get(`${API_BASE_URL}/modulo/${moduloId}/temas`);
+      mostrarTemas(temasData.data);
+    } catch (error) {
+      console.error('Error al obtener los temas', error);
+    }
+  }
+};
+
+// Las funciones mostrarInfoCurso, mostrarEstudiantes, y mostrarTemas se mantienen igual.
+
+      function formatearFecha(fechaString) {
+        const meses = [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre",
+        ];
+        const fecha = new Date(fechaString);
+        const dia = fecha.getDate();
+        const mes = meses[fecha.getMonth()];
+        const año = fecha.getFullYear();
+
+        return `${dia} ${mes}, ${año}`;
+      }
+
+      function mostrarInfoCurso(curso) {
+        const infoCursoElement = document.getElementById("info-curso");
+        if (infoCursoElement) {
+          const fechaInicio = formatearFecha(curso.fecha_inicio);
+          const fechaFin = formatearFecha(curso.fecha_fin);
+
+          infoCursoElement.innerHTML = `
+      <h2>${curso.nombre}</h2>
+      <p>Nivel: ${curso.nivel} "${curso.paralelo}"</p>
+      <p>${fechaInicio} - ${fechaFin}</p>
+    `;
+        } else {
+          console.error(
+            "El elemento para mostrar la información del curso no fue encontrado."
+          );
+        }
+      }
+
+      function mostrarEstudiantes(estudiantes) {
+        const tablaEstudiantes = document.getElementById("tabla-estudiantes");
+        if (tablaEstudiantes) {
+          tablaEstudiantes.innerHTML = ""; // Limpiar la tabla anterior
+          estudiantes.forEach((estudiante, index) => {
+            const filaEstudiante = document.createElement("tr");
+            filaEstudiante.innerHTML = `
+              <td>${index + 1}</td>
+              <td>${estudiante.cedula}</td>
+              <td>${estudiante.nombres} ${estudiante.apellidos}</td>
+              <td>${estudiante.correo}</td>
+              <td>${estudiante.tipo_rol}</td>
+            `;
+            tablaEstudiantes.appendChild(filaEstudiante);
+          });
+        } else {
+          console.error(
+            "El elemento para listar los estudiantes no fue encontrado."
+          );
+        }
+      }
+
+      function mostrarTemas(temas) {
+        const listaTemas = document.getElementById("temas-container");
+        const urlParams = new URLSearchParams(window.location.search);
+        const cursoId = urlParams.get("cursoId");
+        const moduloId = urlParams.get("moduloId"); // Asumimos que también pasas el ID del módulo en la URL
+
+        // Nombre del archivo de detalle del tema
+        const detalleTemaArchivo = "ActividadesDelTema.html";
+
+        if (listaTemas) {
+          // Crear la tabla y el encabezado
+          const tablaTemas = document.createElement("table");
+          const thead = document.createElement("thead");
+          const trHead = document.createElement("tr");
+          const th = document.createElement("th");
+          th.textContent = "Temas";
+          trHead.appendChild(th);
+          thead.appendChild(trHead);
+          tablaTemas.appendChild(thead);
+
+          // Crear el cuerpo de la tabla
+          const tbody = document.createElement("tbody");
+          temas.forEach((tema, index) => {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+
+            // Construye la URL con los parámetros de consulta y la variable del archivo
+            const temaUrl = `${detalleTemaArchivo}?cursoId=${cursoId}&moduloId=${moduloId}&temaId=${tema._id}`;
+
+            td.innerHTML = `
+                    <a style="text-decoration: none; color: black;" href="${temaUrl}" class="tema-link">
+                        Tema ${index + 1}: ${tema.nombre}
+                    </a>
+                `;
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+          });
+          tablaTemas.appendChild(tbody);
+
+          // Agregar la tabla al contenedor de temas
+          listaTemas.innerHTML = "";
+          listaTemas.appendChild(tablaTemas);
+        } else {
+          console.error("El elemento para listar los temas no fue encontrado.");
+        }
+      }
+    </script>
+  </body>
+</html>

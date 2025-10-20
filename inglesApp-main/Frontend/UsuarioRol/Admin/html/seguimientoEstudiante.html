@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+
+    <link rel="stylesheet" href="../css/estiloSeguimientoEstudiante.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    
+    <!--Navegación-->
+    <nav>
+        <img src="../../../images/logo.png" alt=""> 
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a href="../html/index.html">Inicio</a></li>
+                <li><a href="../html/acerca.html">Acerca de </a></li>
+                <li><a class="active" href="../html/modulos.html">Módulos</a></li>
+                <li><a href="../html/contacto.html">Contacto</a></li>
+                <li>
+                    <div class="rol">
+                        <h6>Admin</h6>
+                    </div>
+                </li>
+            </ul>
+            <img id="menu-btn" src="../../../images/menu.png" alt="">
+        </div>
+    </nav>
+
+    <!--Menú-->
+    <section id="about-container">
+        <div class="about-text">
+            <div class="courses">
+                <h6>Módulo:</h6>
+                <select name="modulos" id="">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                </select>
+
+                <div class="btn">
+                    <a class="btn1" href="../html/cursoTemas.html">Temas</a>
+                </div>
+                <div class="btn">
+                    <a class="btn3" href="../html/seguimiento.html">Seguimiento</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="temas">
+            <div class="filtros">
+                <p>Estudiante:</p>
+                <select name="estudiantes" id="" class="students">
+                    <option value="nombre1">Arleth Cáceres</option>
+                    <option value="nombre2">Erika Estrada</option>
+                    <option value="nombre3">Alex Pazmiño</option>
+                    <option value="nombre4">Alexander Granizo</option>
+                    <option value="nombre5">Marycarmen Noriega</option>
+                    <option value="nombre6">Milton Coello</option>
+                    <option value="nombre7">Steven Ortiz</option>
+                    <option value="nombre8">Fabricio Campos</option>
+                    <option value="nombre9">Bryan Castelo</option>
+                    <option value="nombre10">Alexis Quisphe</option>
+                    <option value="nombre11">Nath Campos</option>
+                    <option value="nombre12">Simon Vargas</option>
+                    <option value="nombre13">Omar Rivadeneira</option>
+                    <option value="nombre14">Liss Estrada</option>
+                    <option value="nombre15">Yes Gómez</option>
+                    <option value="nombre16">Martin Vargas</option>
+                    <option value="nombre17">Juan Pablo Villamil</option>
+                    <option value="nombre18">Justin Carrasco</option>
+                    <option value="nombre19">Fernando Pérez</option>
+                    <option value="nombre20">Alberto Villareal</option>
+                </select>
+            </div>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; height: 5px; background: cornflowerblue;">
+
+            <div class="calif">
+                <div class="parte1">
+                    <div class="details-colum">
+                        <p>Rendimiento (%):</p>
+                        <input type="text" placeholder="93" disabled>
+                    </div>
+                    <div class="details-colum">
+                        <p>Tiempo de uso (minutos):</p>
+                        <input type="text" placeholder="485" disabled>
+                    </div>
+                    <div class="details-colum">
+                        <p>Porcentaje completitud:</p>
+                        <progress value="78" max="100" ></progress>
+                        <span>78%</span>
+                    </div> 
+
+                    <div class="btn">
+                        <a class="btn1" href="../html/seguimiento.html">Regresar</a>
+                    </div>
+                </div>
+
+                <div class="parte2">
+                    <div class="panel">
+                        <div class="tema">
+                            <div class="toggle" onclick="toggleActivities(this)">
+                                <span class="arrow">▶</span>
+                                <h3>Tema 1</h3>
+                            </div>
+                            <div class="actividades">
+                                <div class="actividad">
+                                    <h4>▶ Actividad 01</h4>
+                                    <div class="evaluacion">
+                                        <p>Calificación</p>
+                                    </div>
+                                </div>
+                                <div class="actividad">
+                                    <h4>▶ Actividad 02</h4>
+                                    <div class="evaluacion">
+                                        <p>Calificación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tema">
+                            <div class="toggle" onclick="toggleActivities(this)">
+                                <span class="arrow">▶</span>
+                                <h3>Tema 2</h3>
+                            </div>
+                            <div class="actividades">
+                                <div class="actividad">
+                                    <h4>▶ Actividad 01</h4>
+                                    <div class="evaluacion">
+                                        <p>Calificación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tema">
+                            <div class="toggle" onclick="toggleActivities(this)">
+                                <span class="arrow">▶</span>
+                                <h3>Tema 3</h3>
+                            </div>
+                            <div class="actividades">
+                                <div class="actividad">
+                                    <h4>▶ Actividad 01</h4>
+                                    <div class="evaluacion">
+                                        <p>Calificación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tema">
+                            <div class="toggle" onclick="toggleActivities(this)">
+                                <span class="arrow">▶</span>
+                                <h3>Tema 4</h3>
+                            </div>
+                            <div class="actividades">
+                                <div class="actividad">
+                                    <h4>▶ Actividad 01</h4>
+                                    <div class="evaluacion">
+                                        <p>Calificación</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        
+    </section>
+
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo</p>
+            <div class="pro-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        });
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        });
+    </script>
+
+    <!--Script para desplegar las actividades-->
+    <script>
+        function toggleActivities(element) {
+            var actividades = element.nextElementSibling;
+            var arrow = element.querySelector('.arrow');
+            
+            if (actividades.style.display === 'block') {
+                actividades.style.display = 'none';
+                arrow.textContent = '▶';
+            } else {
+                actividades.style.display = 'block';
+                arrow.textContent = '▼';
+            }
+        }
+    </script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+
+    <link rel="stylesheet" href="../css/estiloModulos.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    
+    <!--Navegación-->
+    <nav>
+        <img src="../../images/logo.png" alt="">
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a href="../html/index.html">Inicio</a></li>
+                <li><a href="../html/acerca.html">Acerca de </a></li>
+                <li><a class="active" href="../html/modulos.html">Módulos</a></li>
+                <li><a href="../html/contacto.html">Contacto</a></li>
+                <li><a id="show-login" href="#">Iniciar sesión</a></li>
+            </ul>
+            <img id="menu-btn" src="../../images/menu.png" alt="">
+        </div>
+    </nav>
+
+    <!--Inicio-->
+    <section id="course-home">
+        <h2>Módulos</h2>
+    </section>
+
+    <!--Cursos-->
+    <section id="course">
+        <h1>Módulos que ofrecemos</h1>
+        <div class="course-box">
+            <div onclick="window.location.href='../vista/curso.html';" class="courses">
+                <img src="../../images/curso5.jpg" alt="">
+                <div class="details">
+                    <h6>Nivel Principiante: A1</h6>
+                </div>
+            </div>
+
+            <div class="courses">
+                <img src="../../images/curso6.png" alt="">
+                <div class="details">
+                    <h6>Nivel Principiante: A2</h6>
+                </div>
+            </div>
+
+            <div class="courses">
+                <img src="../../images/blog1.jpeg" alt="">
+                <div class="details">
+                    <h6>Nivel Intermedio: B1</h6>
+                </div>
+            </div>
+
+            <div class="courses">
+                <img src="../../images/curso3.jpg" alt="">
+                <div class="details">
+                    <h6>Nivel Intermedio: B2</h6>
+                </div>
+            </div>
+
+            <div class="courses">
+                <img src="../../images/curso2.jpg" alt="">
+                <div class="details">
+                    <h6>Nivel Avanzado: C1</h6>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!--Iniciar sesión-->
+    <section id="modal"> 
+        <div class="popup">
+          <div class="close-btn">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div class="form">
+            <h4>Iniciar sesión</h4>
+            <form id="loginForm">
+              <div class="form-element">
+                <p>Ingrese su email:</p>
+                <input type="text" id="email" placeholder="Email">
+                <p>Ingrese su contraseña:</p>
+                <input type="password" id="password" placeholder="Contraseña">
+                <div class="recordar">
+                  <input type="checkbox" id="remember-me">
+                  <p>Recordar contraseña</p>
+                </div>
+                <div class="btn">
+                    <button id="ingresarBtn" class="btn2" onclick="iniciarSesion()">Ingresar</button>
+                </div>
+                <div class="forget">
+                  <a href="#">¿Olvidó su contraseña?</a><br><br>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    
+    <footer>
+        <div class="copyright">
+            <p>Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo</p>
+            <div class="pro-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/login.js"></script>
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        });
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        });
+    </script>
+
+    <!--Script para ventana modal de Login-->
+    <script>
+        document.querySelector("#show-login").addEventListener("click", function() {
+            document.querySelector(".popup").classList.add("active");
+        });
+
+        document.querySelector(".popup .close-btn").addEventListener("click", function() {
+            document.querySelector(".popup").classList.remove("active");
+        });
+    </script>
+
+</body>
+</html>

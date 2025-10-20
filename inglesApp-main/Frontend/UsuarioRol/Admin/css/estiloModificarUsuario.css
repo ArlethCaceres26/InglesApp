@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  background: linear-gradient(-45deg, #6495ed 0%, #DFE7F8 100%);
+  background-size: cover;
+  background-attachment: fixed;
+  }
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+  }
+
+  .title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px;
+  }
+  .title h1{
+    color: cornflowerblue;
+    font-size: 2.3rem;
+    font-weight: 700;;
+    text-align: center;
+    margin-top: 5px;
+  }
+  .title i{
+    padding: 10px 13px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    color: cornflowerblue;
+    font-size: 2.5rem;
+  }
+
+  .container {
+    max-width: 500px; 
+    width: 100%;
+    padding: 20px;
+    background-color: #DFE7F8;
+    border: 2px solid cornflowerblue;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+    margin-top: 10px;
+  }
+  #modificarUsuarioForm input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    border: none;
+    color: rgb(61, 61, 61);
+  }
+  #modificarUsuarioForm select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border-radius: 7px;
+    border: none;
+    color: rgb(61, 61, 61);
+  }
+  
+  #modificarUsuarioForm button {
+    display: block;
+    margin: 0 auto;
+    margin-top: 20px;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 200px; 
+    height: 50px; 
+    text-align: center;
+    background-color: cornflowerblue;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+    line-height: 1; 
+    transition: 0.3s ease;
+    border: cornflowerblue;
+    cursor: pointer;
+  }
+  
+  #modificarUsuarioForm button:hover {
+    color: cornflowerblue;
+    background-color: white;
+    border: 2px solid cornflowerblue;
+  }
+
+  .regresar{
+    text-align: left;
+  }
+  .regresar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: 160px; 
+    height: 50px; 
+    margin-left: 30px;
+    margin-top: 20px;
+    background-color: cornflowerblue;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 5px;
+    color: white;
+    text-align: center;
+    line-height: 1; 
+    transition: 0.3s ease;
+    border: cornflowerblue;
+    cursor: pointer;
+}
+.regresar button:hover{
+    color: cornflowerblue;
+    background-color: white;
+    border: 2px solid cornflowerblue;
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+
+    <link rel="stylesheet" href="../estilos/estiloEvaluaciones.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    
+    <!--Navegación-->
+    <nav>
+        <img src="../imagenes/logo.png" alt="">
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a href="../vista/index.html">Inicio</a></li>
+                <li><a href="../vista/acerca.html">Acerca de </a></li>
+                <li><a class="active" href="../vista/modulos.html">Módulos</a></li>
+                <li><a href="../vista/contacto.html">Contacto</a></li>
+                <li><a href="#">Usuario</a></li>
+            </ul>
+            <img id="menu-btn" src="../imagenes/menu.png" alt="">
+        </div>
+    </nav>
+
+    <!--Menú-->
+    <section id="about-container">
+        <div class="about-text">
+            <div class="courses">
+                <h6>Módulo:</h6>
+                <select name="modulos" id="">
+                    <option value="A1">A1</option>
+                    <option value="A2">A2</option>
+                    <option value="B1">B1</option>
+                    <option value="B2">B2</option>
+                    <option value="C1">C1</option>
+                </select>
+
+                <div class="btn">
+                    <a class="btn1" href="../vista/cursoTemas.html">Temas</a>
+                </div>
+                <div class="btn">
+                    <a class="btn2" href="../vista/evaluaciones.html">Evaluaciones</a>
+                </div>
+                <div class="btn">
+                    <a class="btn3" href="../vista/seguimiento.html">Seguimiento</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="temas">
+            <h6>Evaluación Acumulativa</h6>
+            <div class="filtros">
+                <p style="margin-left: 60px;">Parcial:</p>
+                <select name="parcial" id="" class="partial">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                </select>
+                <p>Estudiante:</p>
+                <select name="estudiantes" id="" class="students">
+                    <option value="nombre1">Arleth Cáceres</option>
+                    <option value="nombre2">Erika Estrada</option>
+                    <option value="nombre3">Alex Pazmiño</option>
+                    <option value="nombre4">Alexander Granizo</option>
+                    <option value="nombre5">Marycarmen Noriega</option>
+                    <option value="nombre6">Milton Coello</option>
+                    <option value="nombre7">Steven Ortiz</option>
+                    <option value="nombre8">Fabricio Campos</option>
+                    <option value="nombre9">Bryan Castelo</option>
+                    <option value="nombre10">Alexis Quisphe</option>
+                    <option value="nombre11">Nath Campos</option>
+                    <option value="nombre12">Simon Vargas</option>
+                    <option value="nombre13">Omar Rivadeneira</option>
+                    <option value="nombre14">Liss Estrada</option>
+                    <option value="nombre15">Yes Gómez</option>
+                    <option value="nombre16">Martin Vargas</option>
+                    <option value="nombre17">Juan Pablo Villamil</option>
+                    <option value="nombre18">Justin Carrasco</option>
+                    <option value="nombre19">Fernando Pérez</option>
+                    <option value="nombre20">Alberto Villareal</option>
+                </select>
+            </div>
+
+            <hr style="margin-top: 20px; margin-bottom: 20px; height: 5px; background: cornflowerblue;">
+
+            <div class="calif">
+                <div class="information">
+                    <div class="details-colum">
+                        <p>Calificación:</p>
+                        <input type="text" placeholder="8/10" disabled>
+                    </div>
+                    <div class="details-colum">
+                        <p>Tipo de evaluación:</p>
+                        <select name="identi2" id="" disabled>
+                            <option value="Escritura">Escritura</option>
+                            <option value="Lectura">Lectura</option>
+                            <option value="Habla">Habla</option>
+                            <option value="Escucha">Escucha</option>
+                        </select>
+                    </div>
+                    <div class="details-colum">
+                        <p>Dificultad:</p>
+                        <select name="identi3" id="" disabled>
+                            <option value="MuyFacil">Muy Fácil</option>
+                            <option value="Facil">Fácil</option>
+                            <option value="Moderado">Moderado</option>
+                            <option value="Dificil">Difícil</option>
+                            <option value="MuyDificil">Muy Difícil</option>
+                        </select>
+                    </div>
+                    <div class="details-colum">
+                        <p>Fecha calificación:</p>
+                        <input type="text" placeholder="15/02/2024" disabled>
+                    </div>
+                    <div class="details-colum">
+                        <p>Parcial:</p>
+                        <select name="identi3" id="" disabled>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="information">
+                    <div class="details-colum">
+                        <p>Feedback:</p>
+                        <textarea name="" id="" cols="30" rows="9" disabled></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="btn">
+                <a class="btn1" href="../vista/evaluacionesGestionar.html">Gestionar</a>
+            </div>
+        </div>
+
+        
+    </section>
+
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo</p>
+            <div class="pro-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        });
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        });
+    </script>
+
+
+</body>
+</html>

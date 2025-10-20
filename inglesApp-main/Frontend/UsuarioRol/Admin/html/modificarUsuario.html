@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modificar Usuario</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="../css/estiloModificarUsuario.css">
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+
+    <div class="regresar">
+      <button id="backButton" onclick="window.history.back()">← Regresar</button>
+    </div>
+    <div class="container">
+      <div class="title">
+        <h1>Modificar Usuario</h1>
+        <i class="fa-solid fa-user-pen"></i>
+      </div>
+      <form id="modificarUsuarioForm">
+        <!-- Los campos del formulario se llenarán con los datos del usuario -->
+        <input type="text" id="nombres" placeholder="Nombres" required /><br />
+        <input
+          type="text"
+          id="apellidos"
+          placeholder="Apellidos"
+          required
+        /><br />
+        <input type="text" id="cedula" placeholder="Cédula" required /><br />
+        <input
+          type="email"
+          id="correo"
+          placeholder="Correo Electrónico"
+          required
+        /><br />
+        <input
+          type="text"
+          id="tipo_rol"
+          placeholder="Rol (Admin, Profesor, Alumno)"
+          required
+        /><br />
+        <button type="submit">Guardar Cambios</button>
+      </form>
+    </div>
+
+    <script>
+      // Obtener el usuarioId de la URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const usuarioId = urlParams.get("usuarioId");
+
+      if (usuarioId) {
+        axios
+          .get("http://localhost:8800/api/usuario/" + usuarioId)
+          .then(function (response) {
+            const usuario = response.data;
+            document.getElementById("nombres").value = usuario.nombres;
+            document.getElementById("apellidos").value = usuario.apellidos;
+            document.getElementById("cedula").value = usuario.cedula;
+            document.getElementById("correo").value = usuario.correo;
+            document.getElementById("tipo_rol").value = usuario.tipo_rol;
+          })
+          .catch(function (error) {
+            alert("Error al cargar los datos del usuario: " + error);
+          });
+      } else {
+        alert("No se proporcionó el ID del usuario.");
+      }
+
+      document
+        .getElementById("modificarUsuarioForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Recopilar los datos del formulario
+          const datosActualizados = {
+            nombres: document.getElementById("nombres").value,
+            apellidos: document.getElementById("apellidos").value,
+            cedula: document.getElementById("cedula").value,
+            correo: document.getElementById("correo").value,
+            tipo_rol: document.getElementById("tipo_rol").value,
+          };
+
+          axios
+            .put(
+              "http://localhost:8800/api/usuario/" + usuarioId,
+              datosActualizados
+            )
+            .then(function (response) {
+              alert("Usuario actualizado con éxito.");
+              // Aquí puedes redirigir al usuario o actualizar la interfaz según sea necesario
+            })
+            .catch(function (error) {
+              alert("Error al actualizar el usuario: " + error);
+            });
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Curso</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <link rel="stylesheet" href="../css/estiloCrearCurso.css">
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+    <!-- Añade aquí tus estilos CSS -->
+  </head>
+  <body>
+    <div class="regresar">
+      <button id="backButton" onclick="window.history.back()">← Regresar</button>
+    </div>
+    <section id="crear-curso">
+      <div class="title">
+        <h1>Crear Curso</h1>
+        <i class="fa-solid fa-folder-plus"></i>
+      </div>
+      <form id="formCrearCurso">
+        <label for="nombreCurso">Nombre del Curso:</label>
+        <input type="text" id="nombreCurso" name="nombreCurso" required />
+
+        <label for="nivelCurso">Nivel:</label>
+        <input type="number" id="nivelCurso" name="nivelCurso" required />
+
+        <label for="paraleloCurso">Paralelo:</label>
+        <input type="text" id="paraleloCurso" name="paraleloCurso" required />
+
+        <label for="fechaInicioCurso">Fecha de Inicio:</label>
+        <input
+          type="date"
+          id="fechaInicioCurso"
+          name="fechaInicioCurso"
+          required
+        />
+
+        <label for="fechaFinCurso">Fecha de Fin:</label>
+        <input type="date" id="fechaFinCurso" name="fechaFinCurso" required />
+
+        <button type="submit">Guardar Curso</button>
+      </form>
+    </section>
+
+    <script>
+      document
+        .getElementById("formCrearCurso")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Recuperar moduloId de la URL
+          const urlParams = new URLSearchParams(window.location.search);
+          const moduloId = urlParams.get("moduloId");
+
+          // Capturar los valores del formulario
+          const nombre = document.getElementById("nombreCurso").value;
+          const nivel = document.getElementById("nivelCurso").value;
+          const paralelo = document.getElementById("paraleloCurso").value;
+          const fecha_inicio =
+            document.getElementById("fechaInicioCurso").value;
+          const fecha_fin = document.getElementById("fechaFinCurso").value;
+
+          // Configurar los datos para la solicitud POST
+          const cursoData = {
+            nombre: nombre,
+            nivel: parseInt(nivel, 10),
+            paralelo: paralelo,
+            fecha_inicio: fecha_inicio,
+            fecha_fin: fecha_fin,
+          };
+
+          // Realizar la solicitud POST
+          axios
+            .post(
+              `http://localhost:8800/api/modulo/${moduloId}/curso`,
+              cursoData,
+              {
+                headers: { "Content-Type": "application/json" },
+              }
+            )
+            .then(function (response) {
+              alert("Curso creado con éxito!");
+              // Redirige al usuario a la página específica
+              window.location.href = "../vista/A2.html"; // Reemplaza con la URL a la que deseas redirigir
+            })
+            .catch(function (error) {
+              console.error("Error al crear el curso:", error);
+              if (
+                error.response &&
+                error.response.data &&
+                error.response.data.error
+              ) {
+                alert("Error al crear el curso: " + error.response.data.error);
+              } else {
+                alert(
+                  "Hubo un error al crear el curso: " +
+                    (error.message || "Error desconocido")
+                );
+              }
+            });
+        });
+    </script>
+  </body>
+</html>

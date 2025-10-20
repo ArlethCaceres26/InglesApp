@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página principal</title>
+    <script
+      src="https://kit.fontawesome.com/37d5bfc6c8.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="../estilos/estiloModulos.css" />
+
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <!--Navegación-->
+    <nav>
+      <img src="../imagenes/logo.png" alt="" />
+      <div class="navigation">
+        <ul>
+          <i id="menu-close" class="fas fa-times"></i>
+          <li><a href="../vista/index.html">Inicio</a></li>
+          <li><a href="../vista/acerca.html">Acerca de </a></li>
+          <li><a class="active" href="../vista/modulos.html">Módulos</a></li>
+          <li><a href="../vista/contacto.html">Contacto</a></li>
+          <li><a id="show-login" href="#">Iniciar sesión</a></li>
+        </ul>
+        <img id="menu-btn" src="../imagenes/menu.png" alt="" />
+      </div>
+    </nav>
+
+    <!--Inicio-->
+    <section id="course-home">
+      <h2>Módulos</h2>
+    </section>
+
+    <!--Cursos-->
+    <section id="course">
+      <h1>Módulos que ofrecemos</h1>
+      <div id="modulos-container" class="course-box">
+        <!-- Los módulos se cargarán aquí -->
+      </div>
+    </section>
+
+    <!--Iniciar sesión-->
+    <section id="modal">
+      <div class="popup">
+        <div class="close-btn">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="form">
+          <h4>Iniciar sesión</h4>
+          <div class="form-element">
+            <p>Ingrese su email:</p>
+            <input type="text" id="email" placeholder="Email" />
+            <p>Ingrese su contraseña:</p>
+            <input type="text" id="password" placeholder="Contraseña" />
+            <div class="recordar">
+              <input type="checkbox" id="remember-me" />
+              <p>Recordar contraseña</p>
+            </div>
+            <div class="btn">
+              <a class="btn2" href="#">Ingresar</a>
+            </div>
+            <div class="forget">
+              <a href="#">¿Olvidó su contraseña?</a><br /><br />
+              <a id="regis" class="regis" href="#">Registrate gratis Aqui!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--Registrarse-->
+    <section id="modal2">
+      <div class="popup2">
+        <div class="close-btn2">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </div>
+        <div class="form">
+          <h4>Registrate</h4>
+          <div class="form-element">
+            <p>Ingrese su Nombre:</p>
+            <input type="text" id="email" placeholder="Nombre" />
+            <p>Ingrese su apellido:</p>
+            <input type="text" id="password" placeholder="Apellido" />
+            <p>Ingrese su correo:</p>
+            <input type="text" id="password" placeholder="correo" />
+            <p>Ingrese su fecha de nacimiento:</p>
+            <input
+              type="date"
+              id="password"
+              placeholder="Fecha de Nacimiento"
+            />
+            <div class="btn">
+              <a class="btn2" href="#">Registrarse</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="copyright">
+        <p>
+          Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo
+        </p>
+        <div class="pro-links">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-whatsapp"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-linkedin-in"></i>
+        </div>
+      </div>
+    </footer>
+
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+      $("#menu-btn").click(function () {
+        $("nav .navigation ul").addClass("active");
+      });
+      $("#menu-close").click(function () {
+        $("nav .navigation ul").removeClass("active");
+      });
+    </script>
+
+    <!--Script para ventana modal de Login-->
+    <script>
+      document
+        .querySelector("#show-login")
+        .addEventListener("click", function () {
+          document.querySelector(".popup").classList.add("active");
+        });
+
+      document
+        .querySelector(".popup .close-btn")
+        .addEventListener("click", function () {
+          document.querySelector(".popup").classList.remove("active");
+        });
+    </script>
+    <script>
+      document.querySelector("#regis").addEventListener("click", function () {
+        document.querySelector(".popup2").classList.add("active");
+        document.querySelector(".popup").classList.remove("active");
+      });
+
+      document
+        .querySelector(".popup2 .close-btn2")
+        .addEventListener("click", function () {
+          document.querySelector(".popup2").classList.remove("active");
+        });
+    </script>
+    <!-- Script para cargar los módulos -->
+    <script>
+      window.onload = function () {
+        axios
+          .get("http://localhost:8800/api/modulo")
+          .then(function (response) {
+            const modulos = response.data;
+            const container = document.getElementById("modulos-container");
+
+            modulos.forEach((modulo) => {
+              const linkElement = document.createElement("a");
+
+              // Asigna una URL específica basada en el nombre del módulo e incluye el ID del módulo
+              linkElement.href = `../vista/${modulo.nombres}.html?moduloId=${modulo._id}`;
+
+              linkElement.className = "courses";
+
+              let imagePath = "";
+              switch (modulo.nombres) {
+                case "A1":
+                  imagePath = "../imagenes/curso5.jpg";
+                  break;
+                case "A2":
+                  imagePath = "../imagenes/curso6.png";
+                  break;
+                case "B1":
+                  imagePath = "../imagenes/curso1.png";
+                  break;
+                case "B2":
+                  imagePath = "../imagenes/curso3.jpg";
+                  break;
+                case "C1":
+                  imagePath = "../imagenes/curso2.jpg";
+                  break;
+                // Añade más casos según sea necesario
+                default:
+                  imagePath = "../imagenes/defecto.jpg"; // o una imagen por defecto
+              }
+
+              if (imagePath) {
+                const img = document.createElement("img");
+                img.src = imagePath;
+                linkElement.appendChild(img);
+              }
+
+              const detalles = document.createElement("div");
+              detalles.className = "details";
+
+              const titulo = document.createElement("h6");
+              titulo.textContent = `Nivel ${modulo.dificultad}: ${modulo.nombres}`;
+              detalles.appendChild(titulo);
+
+              linkElement.appendChild(detalles);
+              container.appendChild(linkElement);
+            });
+          })
+          .catch(function (error) {
+            console.error("Error al cargar los módulos:", error);
+          });
+      };
+    </script>
+  </body>
+</html>

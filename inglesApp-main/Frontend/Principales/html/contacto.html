@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+
+    <link rel="stylesheet" href="../css/estiloContacto.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+<body>
+    
+    <!--Navegación-->
+    <nav>
+        <img src="../../images/logo.png" alt="">
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a href="../html/index.html">Inicio</a></li>
+                <li><a href="../html/acerca.html">Acerca de </a></li>
+                <li><a href="../html/modulos.html">Módulos</a></li>
+                <li><a class="active" href="../html/contacto.html">Contacto</a></li>
+                <li><a id="show-login" href="#">Iniciar sesión</a></li>
+            </ul>
+            <img id="menu-btn" src="../../images/menu.png" alt="">
+        </div>
+    </nav>
+
+    <!--Inicio-->
+    <section id="course-home">
+        <h2>Contáctanos</h2>
+    </section>
+
+    <!--Contáctanos-->
+    <section id="contact">
+        <div class="getin">
+            <h2>Ponerse en Contacto</h2>
+            <div class="getin-details">
+                <h3>Dirección:</h3>
+                <div>
+                    <i class="fas fa-home get"></i>
+                    <p>744 New York Ave, Brooklyn, Kings New York 10224</p>
+                </div>
+
+                <h3>Teléfonos:</h3>
+                <div>
+                    <i class="fas fa-phone-alt get"></i>
+                    <p>(+642) 245 256 432
+                        <br>
+                        (+420) 336 473 328</p>
+                </div>
+
+                <h3>Soporte</h3>
+                <div>
+                    <i class="fas fa-envelope-open-text get"></i>
+                    <p>learnlingo@support.course-home 
+                        <br>
+                    help@educa.com</p>
+                </div>
+
+                <h3>Síguenos en:</h3>
+                <div class="pro-links">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fa-brands fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="form">
+            <h4>Conectémonos</h4>
+            <p>Para contactarnos ingresa lo siguiente:</p>
+            <div class="form-row">
+                <input type="text" placeholder="Tu nombre">
+                <input type="text" placeholder="Tu Email">
+            </div>
+
+            <div class="form-col">
+                <input type="text" placeholder="Asunto">
+            </div>
+
+            <div class="form-col">
+                <textarea name="" id="" cols="30" rows="8" placeholder="¿En qué podemos ayudarte?"></textarea>
+            </div>
+
+            <div class="form-col">
+                <button>Enviar Mensaje</button>
+            </div>
+        </div><br>
+    </section>
+
+    <!--Mapa-->
+    <section id="map">
+        <h1>Encuéntranos aquí</h1>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.1504937961354!2d-78.68084842551471!3d-1.6567296361421728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d307c252930ed9%3A0x6ad1a526f47e5b0c!2sEscuela%20Superior%20Polit%C3%A9cnica%20de%20Chimborazo!5e0!3m2!1ses-419!2sec!4v1704585568492!5m2!1ses-419!2sec" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!--Iniciar sesión-->
+    <section id="modal"> 
+        <div class="popup">
+          <div class="close-btn">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+          <div class="form">
+            <h4>Iniciar sesión</h4>
+            <form id="loginForm">
+              <div class="form-element">
+                <p>Ingrese su email:</p>
+                <input type="text" id="email" placeholder="Email">
+                <p>Ingrese su contraseña:</p>
+                <input type="password" id="password" placeholder="Contraseña">
+                <div class="recordar">
+                  <input type="checkbox" id="remember-me">
+                  <p>Recordar contraseña</p>
+                </div>
+                <div class="btn">
+                    <button id="ingresarBtn" class="btn2" onclick="iniciarSesion()">Ingresar</button>
+                </div>
+                <div class="forget">
+                  <a href="#">¿Olvidó su contraseña?</a><br><br>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo</p>
+            <div class="pro-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/login.js"></script>
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        });
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        });
+    </script>
+
+    <!--Script para ventana modal de Login-->
+    <script>
+        document.querySelector("#show-login").addEventListener("click", function() {
+            document.querySelector(".popup").classList.add("active");
+        });
+
+        document.querySelector(".popup .close-btn").addEventListener("click", function() {
+            document.querySelector(".popup").classList.remove("active");
+        });
+    </script>
+
+</body>
+</html>

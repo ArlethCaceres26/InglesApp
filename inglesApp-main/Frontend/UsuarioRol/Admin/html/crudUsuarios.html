@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionar Usuarios</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="../css/estiloCrudUsuario.css">
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="title">
+      <h1>Gestionar Usuarios</h1>
+      <i class="fa-solid fa-users"></i>
+    </div>
+    <div class="button-container">
+        <button onclick="location.href='modulos.html'">← Regresar</button>
+
+      <button onclick="location.href='crearUsuario.html'">Crear Usuario</button>
+    </div>
+    <table id="tablaUsuarios">
+      <thead>
+        <tr>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Cédula</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Los usuarios se cargarán aquí -->
+      </tbody>
+    </table>
+
+    <script>
+      function cargarUsuarios() {
+        axios
+          .get("http://localhost:8800/api/usuario/")
+          .then(function (response) {
+            const usuarios = response.data;
+            const tablaUsuarios = document
+              .getElementById("tablaUsuarios")
+              .getElementsByTagName("tbody")[0];
+            tablaUsuarios.innerHTML = "";
+            usuarios.forEach((usuario) => {
+              const fila = tablaUsuarios.insertRow();
+              fila.innerHTML = `
+                            <td>${usuario.nombres} </td>
+                                <td>   ${usuario.apellidos}</td>
+                            <td>${usuario.cedula}</td>
+                            <td>${usuario.correo}</td>
+                            <td>${usuario.tipo_rol}</td>
+                            <td class="btns">
+                                <button class="modificar" onclick="modificarUsuario('${usuario._id}')">Modificar</button>
+                                <button class="eliminar" onclick="eliminarUsuario('${usuario._id}')">Eliminar</button>
+                            </td>
+                        `;
+            });
+          })
+          .catch(function (error) {
+            alert("Error al listar usuarios: " + error);
+          });
+      }
+
+      // Funciones modificarUsuario y eliminarUsuario...
+      function modificarUsuario(usuarioId) {
+        location.href = "modificarUsuario.html?usuarioId=" + usuarioId;
+      }
+
+      function eliminarUsuario(usuarioId) {
+        if (confirm("¿Está seguro de que desea eliminar este usuario?")) {
+          axios
+            .delete("http://localhost:8800/api/usuario/" + usuarioId)
+            .then(function (response) {
+              alert("Usuario eliminado con éxito");
+              // Recargar la lista de usuarios
+              document.getElementById("listarUsuarios").click();
+            })
+            .catch(function (error) {
+              alert("Error al eliminar usuario: " + error);
+            });
+        }
+      }
+
+      window.onload = cargarUsuarios;
+    </script>
+  </body>
+</html>

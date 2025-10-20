@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Usuario</title>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="../css/estiloCrearUsuario.css">
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <div class="regresar">
+      <button id="backButton" onclick="window.history.back()">← Regresar</button>
+    </div>
+    <div class="container">
+      <div class="title">
+        <h1>Crear Usuario</h1>
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+      <form id="crearUsuarioForm">
+        <input type="text" id="cedula" placeholder="Cédula" required /><br />
+        <input type="text" id="nombres" placeholder="Nombres" required /><br />
+        <input
+          type="text"
+          id="apellidos"
+          placeholder="Apellidos"
+          required
+        /><br />
+        <input
+          type="email"
+          id="correo"
+          placeholder="Correo Electrónico"
+          required
+        /><br />
+        <input
+          type="password"
+          id="contrasena"
+          placeholder="Contraseña"
+          required
+        /><br />
+        <select id="tipo_rol" required>
+          <option value="">Seleccionar Rol</option>
+          <option value="Admin">Admin</option>
+          <option value="Profesor">Profesor</option>
+          <option value="Alumno">Alumno</option></select
+        ><br />
+        <div class="btn">
+          <button class="btn1" type="submit">Crear Usuario</button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      document
+        .getElementById("crearUsuarioForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const usuarioData = {
+            cedula: document.getElementById("cedula").value,
+            nombres: document.getElementById("nombres").value,
+            apellidos: document.getElementById("apellidos").value,
+            correo: document.getElementById("correo").value,
+            contrasena: document.getElementById("contrasena").value,
+            tipo_rol: document.getElementById("tipo_rol").value,
+          };
+
+          axios
+            .post("http://localhost:8800/api/usuario", usuarioData)
+            .then(function (response) {
+              alert("Usuario creado con éxito.");
+              window.history.back(); // Redirigir a la página anterior
+            })
+            .catch(function (error) {
+              alert("Error al crear el usuario: " + error);
+            });
+        });
+    </script>
+  </body>
+</html>

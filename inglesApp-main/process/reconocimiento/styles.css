@@ -1,0 +1,13 @@
+/* styles.css */
+body {
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+}
+
+button {
+    margin: 20px;
+    padding: 10px 20px;
+}

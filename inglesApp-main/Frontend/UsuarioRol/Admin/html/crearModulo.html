@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear Nuevo Módulo</title>
+  <link rel="stylesheet" href="../css/estiloCrearModulo.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <div class="regresar">
+    <button id="backButton" onclick="window.history.back()">← Regresar</button>
+  </div>
+  <section id="crear-modulo">
+    <div class="title">
+      <h1>Crear Módulo</h1>
+      <i class="fa-solid fa-square-plus"></i>
+    </div>
+    <form id="formCrearModulo">
+      <label for="nombreModulo">Nombre del Módulo:</label>
+      <input type="text" id="nombreModulo" name="nombreModulo" required>
+      
+      <label for="dificultadModulo">Dificultad:</label>
+      <select id="dificultadModulo" name="dificultadModulo" required>
+        <option value="">Seleccione una dificultad</option>
+        <option value="Principiante">Principiante</option>
+        <option value="Intermedio">Intermedio</option>
+        <option value="Avanzado">Avanzado</option>
+      </select>
+      
+      <!-- Añadir más campos si es necesario -->
+      
+      <button type="submit">Guardar Módulo</button>
+    </form>
+  </section>
+
+  <script>
+    document.getElementById('formCrearModulo').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombreModulo = document.getElementById('nombreModulo').value;
+      const dificultadModulo = document.getElementById('dificultadModulo').value;
+
+      axios.post('http://localhost:8800/api/modulo', {
+        nombres: nombreModulo,
+        dificultad: dificultadModulo
+      }, {
+        headers: {'Content-Type': 'application/json'}
+      })
+      .then(function(response) {
+        // Si la respuesta es exitosa, muestra una alerta de éxito.
+        if(response.status === 200 || response.status === 201) {
+          alert('Módulo creado con éxito!');
+          // Aquí puedes redireccionar al usuario o limpiar el formulario
+          window.location.href = '../vista/modulos.html'; // Redireccionar a la lista de módulos
+        } else {
+          // Si la respuesta es exitosa, pero el código de estado no es 200 o 201
+          alert('Los datos se recibieron, pero hubo un error al procesarlos.');
+        }
+      })
+      .catch(function(error) {
+        // Si hay un error en la solicitud o la API responde con un error, muestra una alerta de error.
+        console.error(error);
+        alert('Error al crear el módulo. Por favor, verifica la información ingresada.');
+      });
+    });
+  </script>
+</body>
+</html>

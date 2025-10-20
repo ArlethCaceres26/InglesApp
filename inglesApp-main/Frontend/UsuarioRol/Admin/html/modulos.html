@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-translate="title">Página principal</title>
+    <script
+      src="https://kit.fontawesome.com/37d5bfc6c8.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="../css/estiloModulos.css" />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <div style="position: fixed; bottom: 20px; right: 20px">
+      <label for="lang-toggle">EN</label>
+      <input type="checkbox" id="lang-toggle" />
+      <label for="lang-toggle">ES</label>
+    </div>
+    <script>
+      // Traducciones de ejemplo
+      const translations = {
+        es: {
+          title: "Página principal",
+          Inicio: "Inicio",
+          "Acerca de": "Acerca de",
+          Módulos: "Módulos",
+          Contacto: "Contacto",
+          "Iniciar sesión": "Iniciar sesión",
+          // Agrega más traducciones aquí
+        },
+        en: {
+          title: "Main Page",
+          Inicio: "Home",
+          "Acerca de": "About",
+          Módulos: "Modules",
+          Contacto: "Contact",
+          "Iniciar sesión": "Login",
+          // Agrega más traducciones aquí
+        },
+      };
+
+      // Función para cambiar el idioma
+      function translate(language) {
+        document.querySelectorAll("[data-translate]").forEach((el) => {
+          const key = el.getAttribute("data-translate");
+          el.textContent = translations[language][key] || key;
+          if (el.nodeName === "TITLE") {
+            document.title = translations[language][key] || key;
+          }
+        });
+      }
+
+      // Listener para el interruptor de idioma
+      document
+        .getElementById("lang-toggle")
+        .addEventListener("change", function () {
+          if (this.checked) {
+            translate("en");
+          } else {
+            translate("es");
+          }
+        });
+    </script>
+
+    <!--Navegación-->
+    <nav>
+      <img src="../../../images/logo.png" alt="" />
+      <div class="navigation">
+        <ul>
+          <i id="menu-close" class="fas fa-times"></i>
+          <!-- <li>
+            <a href="../html/index.html" data-translate="Inicio">Inicio</a>
+          </li> -->
+          <li>
+            <a href="../html/crudUsuarios.html">Usuarios</a>
+          </li>
+          <li>
+            <a
+              class="active"
+              href="../html/modulos.html"
+              data-translate="Módulos"
+              >Módulos</a>
+          </li>
+          <!-- <li>
+            <a href="../vista/contacto.html" data-translate="Contacto"
+              >Contacto</a
+            >
+          </li> -->
+          <!-- <li>
+            <a id="show-login" href="#" data-translate="Iniciar sesión"
+              >Iniciar sesión</a
+            >
+          </li> -->
+          <li>
+            <div class="rol">
+              <h6>Admin</h6>
+          </div>
+          </li>
+        </ul>
+        <img id="menu-btn" src="../../../images/menu.png" alt="" />
+      </div>
+    </nav>
+
+    <!--Inicio-->
+    <!-- <section id="course-home">
+      <h2 data-translate="Módulos">Módulos</h2>
+    </section> -->
+
+    <!--Cursos-->
+    <section id="course">
+      <h1>Módulos existentes</h1>
+      <div id="modulos-container" class="course-box">
+        <!-- Los módulos se cargarán aquí -->
+      </div>
+      <div class="crearModulo">
+        <button id="btnCrear">Crear Módulo</button>
+      </div>
+    </section>
+    <footer>
+      <div class="copyright">
+        <p>
+          Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo
+        </p>
+        <div class="pro-links">
+          <i class="fa-brands fa-facebook-f"></i>
+          <i class="fa-brands fa-whatsapp"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-linkedin-in"></i>
+        </div>
+      </div>
+    </footer>
+
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+      $("#menu-btn").click(function () {
+        $("nav .navigation ul").addClass("active");
+      });
+      $("#menu-close").click(function () {
+        $("nav .navigation ul").removeClass("active");
+      });
+    </script>
+
+    <!--Script para ir a crear modulo-->
+    <script>
+      document.getElementById("btnCrear").addEventListener("click", function() {
+        // Cambia la URL a la que deseas redirigir
+        window.location.href = "../html/crearModulo.html";
+      });
+    </script>
+
+    <!--Script para ventana modal de Login-->
+    <script>
+      document
+        .querySelector("#show-login")
+        .addEventListener("click", function () {
+          document.querySelector(".popup").classList.add("active");
+        });
+
+      document
+        .querySelector(".popup .close-btn")
+        .addEventListener("click", function () {
+          document.querySelector(".popup").classList.remove("active");
+        });
+    </script>
+    <script>
+      document.querySelector("#regis").addEventListener("click", function () {
+        document.querySelector(".popup2").classList.add("active");
+        document.querySelector(".popup").classList.remove("active");
+      });
+
+      document
+        .querySelector(".popup2 .close-btn2")
+        .addEventListener("click", function () {
+          document.querySelector(".popup2").classList.remove("active");
+        });
+    </script>
+    <!-- Script para cargar los módulos -->
+    <script>
+      window.onload = function () {
+        axios
+          .get("http://localhost:8800/api/modulo")
+          .then(function (response) {
+            const modulos = response.data;
+            const container = document.getElementById("modulos-container");
+
+            modulos.forEach((modulo) => {
+              const linkElement = document.createElement("a");
+
+              // Asigna una URL específica basada en el nombre del módulo e incluye el ID del módulo
+              linkElement.href = `./${modulo.nombres}.html?moduloId=${modulo._id}`;
+
+              linkElement.className = "courses";
+
+              let imagePath = "";
+              switch (modulo.nombres) {
+                case "A1":
+                  imagePath = "../../../images/curso5.jpg";
+                  break;
+                case "A2":
+                  imagePath = "../../../images/curso6.png";
+                  break;
+                case "B1":
+                  imagePath = "../../../images/curso1.png";
+                  break;
+                case "B2":
+                  imagePath = "../../../images/curso3.jpg";
+                  break;
+                case "C1":
+                  imagePath = "../../../images/curso2.jpg";
+                  break;
+                // Añade más casos según sea necesario
+                default:
+                  imagePath = "../../../imagenes/defecto.jpg"; // o una imagen por defecto
+              }
+
+              if (imagePath) {
+                const img = document.createElement("img");
+                img.src = imagePath;
+                linkElement.appendChild(img);
+              }
+
+              const detalles = document.createElement("div");
+              detalles.className = "details";
+
+              const titulo = document.createElement("h6");
+              titulo.textContent = `Nivel ${modulo.dificultad}: ${modulo.nombres}`;
+              detalles.appendChild(titulo);
+
+              linkElement.appendChild(detalles);
+              container.appendChild(linkElement);
+            });
+          })
+          .catch(function (error) {
+            console.error("Error al cargar los módulos:", error);
+          });
+      };
+    </script>
+  </body>
+</html>

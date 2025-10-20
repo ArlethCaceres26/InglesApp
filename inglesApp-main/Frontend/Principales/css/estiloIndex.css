@@ -1,0 +1,437 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Global Tags */
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: rgb(35, 35, 85);
+}
+
+span {
+  font-size: 0.9rem;
+  color: #757373;
+}
+
+h6 {
+  font-size: 1.1rem;
+  color: rgb(24, 24, 49);
+}
+
+/* Navegación */
+
+nav{
+    position: fixed;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1vw 8vw;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+}
+
+nav img{
+    width: 150px;
+    cursor: pointer;
+}
+
+nav .navigation{
+    display: flex;
+}
+
+#menu-btn{
+    width: 50px;
+    height: 50px;
+    display: none;
+}
+
+#menu-close{
+    display: none;
+}
+
+nav .navigation ul{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+nav .navigation ul li{
+    list-style: none;
+    margin-left: 30px;
+}
+
+nav .navigation ul li a{
+    text-decoration: none;
+    color: black;
+    font-size: 30px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+nav .navigation ul li a.active,
+nav .navigation ul li a:hover{
+    color: lightseagreen;
+}
+
+/* Inicio */
+
+#home{
+    background-image: linear-gradient(rgba(9, 5, 54, 0.3), rgba(5, 4, 46, 0.7)), url("../../images/fondo.jpg");
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 40px;
+}
+
+#home h2{
+    color: white;
+    font-size: 3.2rem;
+    letter-spacing: 1px;
+}
+
+#home p{
+    width: 50%;
+    color: white;
+    font-size: 1.5rem;
+    line-height: 25px;
+}
+
+#home .btn{
+    margin-top: 30px;
+}
+
+#home a{
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 13px 35px;
+    background-color: white;
+    font-weight: 600;
+    border-radius: 5px;
+}
+
+#home a.btn1{
+    color: white;
+    background: lightseagreen;
+    transition: 0.3s ease;
+}
+
+#home a.btn1:hover{
+    color: lightseagreen;
+    background-color: white;
+}
+
+#home a.btn2{
+    color: white;
+    background-color: cornflowerblue;
+    transition: 0.3s ease;
+}
+
+#home a.btn2:hover{
+    color: cornflowerblue;
+    background-color: white;
+}
+
+
+/*Ventana modal del login*/
+
+#modal .popup{
+    position: absolute;
+    top: -150%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+    width: 450px;
+    padding: 20px 30px;
+    background: rgb(223, 231, 248);
+    box-shadow: 2px 2px 5px 5px cornflowerblue;
+    border-radius: 10px;
+    transition: top 0ms ease-in-out 200ms,
+                opacity 200ms ease-in-out 0ms,
+                transform 20ms ease-in-out 0ms;
+}
+
+#modal .popup.active {
+    top: 70%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    transition: top 0ms ease-in-out 0ms,
+                opacity 200ms ease-in-out 0ms,
+                transform 20ms ease-in-out 0ms;
+}
+
+#modal .popup .close-btn{
+    position: absolute;
+    font-size: 30px;
+    top: 9px;
+    right: 20px;
+    color: cornflowerblue;
+    text-align: center;
+    line-height: 15px;
+    cursor: pointer;
+}
+
+#modal .popup .close-btn:hover{
+    color: rgb(24, 58, 121);    
+}
+
+
+#modal .popup .form h4{
+    font-size: 24px;
+    color: cornflowerblue;
+    line-height: 30px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+#modal .popup .form .form-element{
+    margin: 15px 0;
+}
+
+#modal .popup .form .form-element p{
+    color: black;
+    line-height: 24px;
+    padding-bottom: 25px;
+    font-size: 20px;
+}
+
+#modal .popup .form .form-element input{
+    width: 100%;
+    font-size: 14px;
+    font-weight: 400;
+    border-radius: 3px;
+    border: none;
+    background: #fff;
+    color: #7e7c87;
+    outline: none;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+}
+
+#modal .popup .form .form-element .recordar{
+    display: flex;
+    align-items: center;
+}
+
+#modal .popup .form .form-element .recordar input[type="checkbox"] {
+    transform: scale(1.5);
+    width: 10%;
+}
+
+#modal .popup .form .form-element .recordar p{
+    font-size: 18px;
+    margin-right: 10px;
+    line-height: 24px;
+    width: 60%;
+}
+
+#modal .popup .form .form-element .btn{
+    margin-top: 20px;
+    text-align: center;
+}
+
+#modal .popup .form .form-element .btn .btn2{
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 13px 35px;
+    background-color: white;
+    font-weight: 600;
+    border-radius: 5px;
+    color: white;
+    background-color: cornflowerblue;
+    transition: 0.3s ease;
+}
+
+#modal .popup .form .form-element .btn .btn2:hover{
+    color: cornflowerblue;
+    background-color: white;
+    border: 3px solid cornflowerblue;
+}
+
+#modal .popup .form .form-element .forget{
+    text-align: center;
+    margin-top: 20px;
+}
+
+#modal .popup .form .form-element .forget a{
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: cornflowerblue;
+}
+
+#modal .popup .form .form-element .forget .regis{
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: cornflowerblue;
+}
+
+/* footer */
+
+footer {
+    padding: 2vw ;
+    background-color: #101C32;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+footer .copyright{
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+footer .copyright p{
+    color: #fff;
+}
+
+footer .copyright .pro-links {
+    margin-top: 0px;
+}
+
+footer .copyright .pro-links i {
+    padding: 10px 13px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+footer .copyright .pro-links i:hover {
+    background: cornflowerblue;
+    color: white;
+}
+
+/* responsive */
+
+@media (max-width: 769px) {
+    nav {
+        padding: 15px 20px;
+    }
+    nav img{
+        width: 130px;
+        cursor: pointer;
+    }
+    #menu-btn{
+        display: initial;
+    }
+    
+    #menu-close{
+        display: initial;
+        font-size: 1.6rem;
+        color: white;
+        padding: 30px 0 20px 20px;
+    }
+    nav .navigation ul{
+        position: absolute;
+        top: 0;
+        right: -220px;
+        width: 220px;
+        height: 100vh;
+        background: rgba(17, 20, 104, 0.45);
+        backdrop-filter: blur(4.5px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        transition: 0.3s ease;
+    }
+    nav .navigation ul.active{
+        right: 0;
+    }
+    nav .navigation ul li{
+        padding: 20px 0 20px 40px;
+        margin-left: 0;
+    }
+    nav .navigation ul li a{
+        color: white;
+    }
+    #home{
+        padding-top: 0px;
+    }
+    #home p{
+        width: 90%;
+    }
+    #features{
+        padding: 8vw 4vw 0 4vw;
+    }
+    #course{
+        padding: 8vw 4vw 0 4vw;
+    }
+    #registration{
+        margin-top: 8vw;
+        padding: 6vw 4vw 6vw 4vw;
+    }
+    #registration .reminder .time{
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+    #experts{
+        padding: 8vw 8vw 4vw 8vw;
+        text-align: center;
+    }
+    footer .copyright .pro-links{
+        margin-top: 15px;
+    }
+}
+
+@media (max-width: 475px) {
+    #registration{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #registration .reminder .time{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    #home .btn {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    #modal .popup.active {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 90%;
+    }
+    #modal2 .popup2.active {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 90%;
+    }
+}

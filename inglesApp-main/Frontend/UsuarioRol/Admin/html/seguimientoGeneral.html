@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página principal</title>
+
+    <script src="https://kit.fontawesome.com/37d5bfc6c8.js" crossorigin="anonymous"></script>
+
+
+    <link rel="stylesheet" href="../css/estiloSeguimientoGeneral.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- agregar la biblioteca Chart.js  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+</head>
+<body>
+    
+    <!--Navegación-->
+    <nav>
+        <img src="../../../images/logo.png" alt=""> 
+        <div class="navigation">
+            <ul>
+                <i id="menu-close" class="fas fa-times"></i>
+                <li><a href="../html/index.html">Inicio</a></li>
+                <li><a href="../html/acerca.html">Acerca de </a></li>
+                <li><a class="active" href="../html/modulos.html">Módulos</a></li>
+                <li><a href="../html/contacto.html">Contacto</a></li>
+                <li>
+                    <div class="rol">
+                        <h6>Admin</h6>
+                    </div>
+                </li>
+            </ul>
+            <img id="menu-btn" src="../../../images/menu.png" alt="">
+        </div>
+    </nav>
+
+        <!--Menú-->
+        <section id="about-container">
+            <div class="about-text">
+                <div class="courses">
+                    <h6>Módulo:</h6>
+                    <select name="modulos" id="">
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="C1">C1</option>
+                    </select>
+    
+                    <div class="btn">
+                        <a class="btn1" href="../html/cursoTemas.html">Temas</a>
+                    </div>
+                    <div class="btn">
+                        <a class="btn3" href="../html/seguimiento.html">Seguimiento</a>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="grafico">
+                <canvas id="myChart"></canvas>
+            </div>
+            
+            <div class="text">
+                <h6>Rendimiento General</h6>
+                <p>50% - Excelente</p>
+                <p>25% - Bueno</p>
+                <p>20% - Regular</p>
+                <p>5% - Malo</p>
+            </div>
+
+        </section>
+
+    <footer>
+        <div class="copyright">
+            <p>Copyright ©2023 Todos los servicios reservados | Hecho por LearnLingo</p>
+            <div class="pro-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!--Script para menu hamburguesa en responsive-->
+    <script>
+        $('#menu-btn').click(function(){
+            $('nav .navigation ul').addClass('active')
+        });
+        $('#menu-close').click(function(){
+            $('nav .navigation ul').removeClass('active')
+        });
+    </script>
+
+    <!--Script para el diagrama pastel-->
+    <script>
+        var ctx = document.getElementById('myChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Excelente', 'Bueno', 'Regular', 'Malo'],
+                datasets: [{
+                    data: [50, 25, 20, 5],
+                    backgroundColor: [
+                        'rgb(0, 51, 102)',
+                        'rgb(161, 32, 32)',
+                        'rgb(100, 149, 237)',
+                        'rgb(32, 178, 170)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    datalabels: {
+                        color: '#fff',
+                        formatter: (value, ctx) => {
+                            let sum = 0;
+                            let dataArr = ctx.chart.data.datasets[0].data;
+                            dataArr.map(data => {
+                                sum += data;
+                            });
+                            let percentage = (value * 100 / sum).toFixed(0) + "%";
+                            return percentage;
+                        }
+                    }
+                },
+                animation: {
+                    animateRotate: true,
+                    animateScale: true
+                },
+                tooltips: {
+                    enabled: false
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
